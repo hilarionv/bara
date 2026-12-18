@@ -104,7 +104,7 @@ def footer(pre):
 
 # ---------------------------------------------------------------- cards
 def card(p, pre, eager=False, size=None):
-    cat = CAT[p["cat"]]
+    cat = p.get("label") or CAT[p["cat"]]
     size = size or p["size"]
     loading = "eager" if eager else "lazy"
     if p.get("type_cover"):
@@ -218,7 +218,7 @@ def project_page(p, prev_p, next_p):
 {nav(pre)}
         <div class="top1">
             <div class="hero-left">
-                <p class="hero-tag">{e(cat.upper())}</p>
+                <p class="hero-tag">{e((p.get('label') or cat).upper())}</p>
                 <h1>{e(p['name'])}</h1>{sub}
                 <p class="hero-desc">{e(p.get('tagline', ''))}</p>
             </div>
@@ -236,6 +236,7 @@ def project_page(p, prev_p, next_p):
 {results}
 {sections}
 {missing}
+{feature_teaser(p, pre)}
 
         <nav class="pj-next" aria-label="Autres projets">
             {nxt(prev_p, '← PRÉCÉDENT')}
@@ -277,6 +278,7 @@ def portfolio_page():
     </header>
 
     <main>
+{feature_band(pre)}
         <section class="projets pf-section" id="projets">
             <h1>PROJETS</h1>
             <h4>Sélection de collaborations</h4>
@@ -298,6 +300,43 @@ def portfolio_page():
 {footer(pre)}"""
 
 
+def featured():
+    return next((p for p in PROJECTS if p.get("feature")), None)
+
+
+def feature_band(pre):
+    """Grande bande « Nouveau clip » : vidéo lisible directement."""
+    p = featured()
+    if not p:
+        return ""
+    rel, _, cap = next(x for s in p["sections"] if s["kind"] == "videos" for x in s["items"])
+    return f"""    <section class="pf-feature reveal" aria-label="{e(p['name'])}">
+        <div class="pf-feature-text">
+            <p class="pf-feature-tag">NOUVEAU · {e(p.get('label', '').upper())}</p>
+            <h2>{e(p['name'])}</h2>
+            <p class="pf-feature-artist">{e(p.get('subtitle', ''))}</p>
+            <p class="pf-feature-desc">{e(p.get('tagline', ''))}</p>
+            <a href="{href(p, pre)}" class="hero-btn">DÉCOUVRIR LE PROJET</a>
+        </div>
+        <div class="pf-feature-media">
+            <video controls playsinline preload="none" poster="{pre}{ASSETS}{p['cover']}.webp">
+                <source src="{pre}{ASSETS}{rel}.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>"""
+
+
+def feature_teaser(p_current, pre):
+    f = featured()
+    if not f or f is p_current:
+        return ""
+    return f"""        <a class="pf-teaser reveal" href="{href(f, pre)}">
+            <img src="{pre}{ASSETS}{f['cover']}-card.webp" alt="" loading="lazy" decoding="async">
+            <span><small>NOUVEAU · {e(f.get('label', '').upper())}</small><strong>{e(f['name'])}</strong><em>{e(f.get('subtitle', ''))}</em></span>
+            <b aria-hidden="true">▶</b>
+        </a>"""
+
+
 def home_selection():
     sel = sorted([p for p in PROJECTS if p.get("home")], key=lambda p: p["home"])
     return "\n".join(card(p, "", size=p.get("home_size")) for p in sel)
@@ -316,7 +355,9 @@ def main():
     s = open(idx, encoding="utf-8").read()
     s, n = re.subn(r"(<!-- SELECTION:START -->\n).*?(\s*<!-- SELECTION:END -->)",
                    lambda m: m.group(1) + home_selection() + m.group(2), s, flags=re.S)
-    if n:
+    s, n2 = re.subn(r"(<!-- FEATURE:START -->\n).*?(\s*<!-- FEATURE:END -->)",
+                    lambda m: m.group(1) + feature_band("") + m.group(2), s, flags=re.S)
+    if n or n2:
         open(idx, "w", encoding="utf-8").write(s)
     print(f"{len(pages)} pages projets, portfolio.html, sélection accueil {'mise à jour' if n else 'NON trouvée'}")
 

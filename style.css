@@ -1468,3 +1468,62 @@ html { scroll-padding-top: 90px; }
     .bento-card h3 { font-size: 11px; }
     .bento-card .tag { font-size: 8px; }
 }
+
+/* ── Mise en avant du clip (accueil, portfolio, pages projets) ── */
+.pf-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 40px;
+    align-items: center;
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 40px;
+    background: #000;
+    border-radius: 12px;
+    color: white;
+    box-sizing: border-box;
+}
+.pf-feature-tag { color: #3d5cff; font-size: 11px; letter-spacing: 4px; font-weight: 700; margin: 0 0 14px; }
+.pf-feature h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 900; line-height: 1.05; margin: 0; letter-spacing: 1px; }
+.pf-feature-artist { font-size: 12px; letter-spacing: 5px; text-transform: uppercase; color: rgba(255,255,255,.7); margin: 14px 0 0; }
+.pf-feature-desc { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.75); margin: 18px 0 28px; }
+.pf-feature .hero-btn { display: inline-block; }
+.pf-feature-media video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #111;
+    border-radius: 10px;
+}
+
+.pf-teaser {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #000;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 12px 22px 12px 12px;
+    margin-bottom: 60px;
+    transition: transform .35s ease;
+}
+.pf-teaser:hover { transform: translateY(-3px); }
+.pf-teaser img { width: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.pf-teaser span { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.pf-teaser small { color: #3d5cff; font-size: 10px; letter-spacing: 3px; font-weight: 700; }
+.pf-teaser strong { font-size: 18px; letter-spacing: 1px; }
+.pf-teaser em { font-style: normal; font-size: 11px; letter-spacing: 3px; color: rgba(255,255,255,.65); text-transform: uppercase; }
+.pf-teaser b { width: 40px; height: 40px; border-radius: 50%; background: blue; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+
+@media (max-width: 768px) {
+    .pf-feature { grid-template-columns: 1fr; gap: 24px; margin: 50px 15px; padding: 24px 18px; }
+    .pf-feature-media { order: -1; }
+    .pf-feature-desc { margin-bottom: 22px; }
+    .pf-teaser { gap: 12px; padding: 10px 14px 10px 10px; }
+    .pf-teaser img { width: 96px; }
+    .pf-teaser strong { font-size: 14px; }
+    .pf-teaser em { font-size: 9px; letter-spacing: 2px; }
+    .pf-teaser b { width: 32px; height: 32px; font-size: 11px; }
+}

@@ -53,9 +53,10 @@ PROJECTS = [
             {"value": "2K – 5K", "label": "vues sur certaines vidéos (environ)"},
             {"value": "Appels", "label": "de personnes intéressées par les biens après diffusion"},
         ],
-        "cover": "koni-immobilier/koni-video-01-poster",
+        "cover": "koni-immobilier/koni-video-03-poster",
         "sections": [
             {"title": "Vidéos", "kind": "videos", "items": [
+                ("koni-immobilier/koni-video-03", "vertical", "Visite — appartement"),
                 ("koni-immobilier/koni-video-01", "vertical", "Visite — appartement F4"),
                 ("koni-immobilier/koni-video-02", "vertical", "Visite — résidence Konimm"),
             ]},
@@ -161,6 +162,22 @@ PROJECTS = [
         "sections": [
             {"title": "Vidéo", "kind": "videos", "items": [
                 ("sama-ladoum/sama-ladoum-sedac", "horizontal", "Vidéo promotionnelle — SEDAC")]},
+        ],
+    },
+    {
+        "slug": "dakar-gospel-drill", "name": "DAKAR GOSPEL DRILL #1", "cat": "video", "size": "lg",
+        "subtitle": "Andrew 3x7",
+        "label": "Clip musical",
+        "feature": True,  # mis en avant sur l'accueil, le portfolio et les pages projets
+        "tagline": "Un premier clip, entre Dakar et gospel drill.",
+        "sector": "Musique",
+        "collab": "Clip vidéo — Andrew 3x7",
+        "roles": ["Réalisation du clip"],
+        "intro": "Clip du titre « Dakar Gospel Drill #1 » de l'artiste Andrew 3x7 : mon tout premier clip musical.",
+        "cover": "dakar-gospel-drill/dakar-gospel-drill-1-cover",
+        "sections": [
+            {"title": "Clip", "kind": "videos", "items": [
+                ("dakar-gospel-drill/dakar-gospel-drill-1", "horizontal", "Andrew 3x7 — Dakar Gospel Drill #1")]},
         ],
     },
     {
